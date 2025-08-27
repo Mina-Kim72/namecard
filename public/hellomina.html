@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Mina!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f0f0f0;
+            cursor: pointer;
+        }
+
+        .hello-text {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #2ecc71; /* 초록색 */
+            text-align: center;
+            user-select: none;
+            transition: color 0.3s ease;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .hello-text:hover {
+            transform: scale(1.05);
+            transition: transform 0.2s ease;
+        }
+
+        @media (max-width: 768px) {
+            .hello-text {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hello-text {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hello-text" onclick="changeColor()">
+        Hello <span id="mina">Mina</span>!
+    </div>
+
+    <script>
+        const colors = [
+            '#FF6B6B', // 빨강
+            '#4ECDC4', // 청록
+            '#45B7D1', // 파랑
+            '#96CEB4', // 연두
+            '#FFEAA7', // 노랑
+            '#DDA0DD', // 연보라
+            '#98D8C8', // 민트
+            '#F7DC6F', // 골드
+            '#BB8FCE', // 보라
+            '#85C1E9'  // 하늘
+        ];
+        
+        let currentColorIndex = 0;
+
+        function changeColor() {
+            const minaElement = document.getElementById('mina');
+            currentColorIndex = (currentColorIndex + 1) % colors.length;
+            minaElement.style.color = colors[currentColorIndex];
+            
+            // 애니메이션 효과
+            minaElement.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                minaElement.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        // 페이지 로드 시 초기 애니메이션
+        window.addEventListener('load', function() {
+            const helloText = document.querySelector('.hello-text');
+            helloText.style.opacity = '0';
+            helloText.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                helloText.style.transition = 'all 0.8s ease';
+                helloText.style.opacity = '1';
+                helloText.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

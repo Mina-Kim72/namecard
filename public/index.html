@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mina Kim - Digital Business Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .business-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .business-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .profile-section {
+            margin-bottom: 30px;
+        }
+
+        .profile-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 1.1rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .company {
+            font-size: 1rem;
+            color: #718096;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .contact-info {
+            margin-bottom: 30px;
+        }
+
+        .email {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #4a5568;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .email-icon {
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .contact-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+            width: 100%;
+        }
+
+        .contact-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .contact-button:active {
+            transform: translateY(0);
+        }
+
+        .social-links {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f7fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+        }
+
+        .social-icon:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        @media (max-width: 480px) {
+            .business-card {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            
+            .name {
+                font-size: 1.8rem;
+            }
+            
+            .profile-image {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="business-card">
+        <div class="profile-section">
+            <div class="profile-image">MK</div>
+            <h1 class="name">Mina Kim</h1>
+            <p class="title">Business Professional</p>
+            <p class="company">OPMS & 컨텀버즈</p>
+        </div>
+
+        <div class="contact-info">
+            <div class="email">
+                <div class="email-icon">✉</div>
+                <span>kmkim1114@gmail.com</span>
+            </div>
+        </div>
+
+        <button class="contact-button" onclick="contactMe()">Contact Me</button>
+
+        <div class="social-links">
+            <a href="#" class="social-icon" title="LinkedIn">💼</a>
+            <a href="#" class="social-icon" title="Email">📧</a>
+            <a href="#" class="social-icon" title="Phone">📱</a>
+        </div>
+    </div>
+
+    <script>
+        function contactMe() {
+            // 이메일 클라이언트 열기
+            window.location.href = 'mailto:kmkim1114@gmail.com?subject=Business Inquiry&body=Hello Mina Kim,%0D%0A%0D%0AI would like to discuss business opportunities with you.%0D%0A%0D%0ABest regards,';
+        }
+
+        // 카드 호버 효과
+        document.querySelector('.business-card').addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+            this.style.transition = 'transform 0.3s ease';
+        });
+
+        document.querySelector('.business-card').addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+
+        // 소셜 아이콘 클릭 이벤트
+        document.querySelectorAll('.social-icon').forEach(icon => {
+            icon.addEventListener('click', function(e) {
+                e.preventDefault();
+                const title = this.getAttribute('title');
+                
+                if (title === 'Email') {
+                    window.location.href = 'mailto:kmkim1114@gmail.com';
+                } else if (title === 'Phone') {
+                    alert('Phone: +82-XX-XXXX-XXXX');
+                } else if (title === 'LinkedIn') {
+                    alert('LinkedIn Profile: linkedin.com/in/minakim');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
